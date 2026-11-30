@@ -67,7 +67,7 @@ requirements-dev.txt   dependencias para desarrollar y probar
 
 ## Imagen de contenedor
 
-En cada push a `main`, el workflow CI/CD ejecuta las pruebas antes de construir la imagen y publicar en GHCR. El tag de la imagen es el SHA completo del commit. La etiqueta OCI `org.opencontainers.image.revision` conserva ese SHA incluso si la imagen se vuelve a etiquetar. Para leerla en una imagen local, usa `docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' IMAGEN`. Si ejecutas el contenedor, `/version` también devuelve el SHA.
+En cada push a `main`, el workflow CI/CD ejecuta las pruebas antes de hacer la  la imagen y publicarla. El tag de la imagen es el SHA completo del commit. La etiqueta OCI `org.opencontainers.image.revision` conserva ese SHA incluso si la imagen se vuelve a etiquetar. Para leer en una imagen local,  `docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' IMAGEN`./ version en el contenedor muestra el sha 
 
 ### Qué excluye .dockerignore
 
@@ -98,3 +98,6 @@ Mediciones de la imagen de la API realizadas con `docker image ls` en GitHub Act
 | `python:3.12-slim` | 188 MB | 45,5 MB | [GitHub Actions](https://github.com/JAlvaradoS16/api-tareas2/actions/runs/46346013719) |
 
 La imagen final usa `python:3.12-slim` porque ocupa menos espacio y puede ejecutar la API con sus dependencias de producción.
+
+### Rollback
+El rollback se corre desde los actions de github una vez actualizado el pipeline para incluir esta opcion, conviene cuando el pull no fue existoso y se necesita volver a una version estable 
