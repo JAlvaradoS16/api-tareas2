@@ -64,3 +64,37 @@ docs/           documentación del flujo de entrega
 requirements.txt       dependencias de la aplicación, con versión fija
 requirements-dev.txt   dependencias para desarrollar y probar
 ```
+
+## Imagen de contenedor
+
+En cada push a `main`, el workflow CI/CD ejecuta las pruebas antes de construir la imagen y publicar en GHCR. El tag de la imagen es el SHA completo del commit. La etiqueta OCI `org.opencontainers.image.revision` conserva ese SHA incluso si la imagen se vuelve a etiquetar. Para leerla en una imagen local, usa `docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}' IMAGEN`. Si ejecutas el contenedor, `/version` también devuelve el SHA.
+
+### Qué excluye .dockerignore
+
+| Entrada | Qué pasaría si entrara a la imagen |
+| --- | --- |
+| `.git` | Añadiría el historial y podría exponer datos de versiones anteriores. |
+| `.github` | Añadiría la configuración de CI/CD, que la API no necesita para arrancar. |
+| `.venv` | Duplicaría dependencias y podría incluir binarios de otro sistema operativo. |
+| `venv` | Añadiría otro entorno virtual local con el mismo riesgo de incompatibilidad. |
+| `**/__pycache__` | Añadiría cachés de bytecode generadas fuera del contenedor. |
+| `**/*.pyc` | Añadiría archivos compilados que pueden corresponder a otra versión de Python. |
+| `.pytest_cache` | Incluiría resultados de ejecuciones locales de pytest. |
+| `.ruff_cache` | Incluiría datos temporales del análisis de código. |
+| `.coverage` | Incluiría los datos de cobertura de las pruebas. |
+| `htmlcov` | Incluiría el informe HTML de cobertura y aumentaría el tamaño. |
+| `reportes` | Incluiría reportes de CI que pueden mostrar rutas y datos de prueba. |
+| `tests` | Incluiría código y datos de pruebas que la API desplegada no usa. |
+| `docs` | Aumentaría el tamaño con documentación que la API no necesita en ejecución. |
+| `.env` | Podría exponer credenciales y configuración local a quien descargue la imagen. |
+
+### Comparación de las bases de Python
+
+Mediciones de la imagen de la API realizadas con `docker image ls` en GitHub Actions.
+
+| Base | Disco | Contenido | Ejecución |
+| --- | ---: | ---: | --- |
+| `python:3.12` | 1,61 GB | 414 MB | [GitHub Actions](https://github.com/JAlvaradoS16/api-tareas2/actions/runs/46346143688) |
+| `python:3.12-slim` | 188 MB | 45,5 MB | [GitHub Actions](https://github.com/JAlvaradoS16/api-tareas2/actions/runs/46346013719) |
+
+La imagen final usa `python:3.12-slim` porque ocupa menos espacio y puede ejecutar la API con sus dependencias de producción.
