@@ -73,19 +73,19 @@ En cada push a `main`, el workflow CI/CD ejecuta las pruebas antes de construir 
 
 | Entrada | Qué pasaría si entrara a la imagen |
 | --- | --- |
-| `.git` | Añadiría el historial y podría exponer datos de versiones anteriores. |
-| `.github` | Añadiría la configuración de CI/CD, que la API no necesita para arrancar. |
-| `.venv` | Duplicaría dependencias y podría incluir binarios de otro sistema operativo. |
-| `venv` | Añadiría otro entorno virtual local con el mismo riesgo de incompatibilidad. |
-| `**/__pycache__` | Añadiría cachés de bytecode generadas fuera del contenedor. |
-| `**/*.pyc` | Añadiría archivos compilados que pueden corresponder a otra versión de Python. |
-| `.pytest_cache` | Incluiría resultados de ejecuciones locales de pytest. |
-| `.ruff_cache` | Incluiría datos temporales del análisis de código. |
-| `.coverage` | Incluiría los datos de cobertura de las pruebas. |
-| `htmlcov` | Incluiría el informe HTML de cobertura y aumentaría el tamaño. |
-| `reportes` | Incluiría reportes de CI que pueden mostrar rutas y datos de prueba. |
-| `tests` | Incluiría código y datos de pruebas que la API desplegada no usa. |
-| `docs` | Aumentaría el tamaño con documentación que la API no necesita en ejecución. |
+| `.git` | Añade el historial . |
+| `.github` | Añade la configuración  del pipeline  |
+| `.venv` | Duplica dependencias  |
+| `venv` | Añade otro entorno virtual local con el mismo riesgo de incompatibilidad. |
+| `**/__pycache__` | Añade cachés de bytecode |
+| `**/*.pyc` | Añade archivos compilados que pueden corresponder a otra versión de Python. |
+| `.pytest_cache` | Incluye resultados de ejecuciones locales de pytest. |
+| `.ruff_cache` | Incluye datos temporales del análisis de código. |
+| `.coverage` | Incluye los datos de cobertura de las pruebas. |
+| `htmlcov` | Incluye el informe HTML de cobertura y aumentaría el tamaño. |
+| `reportes` | Incluye reportes de CI que pueden mostrar rutas y datos de prueba. |
+| `tests` | Incluye código y datos de pruebas que la API desplegada no usa. |
+| `docs` | Aumenta el tamaño con documentación que la API no necesita en ejecución. |
 | `.env` | Podría exponer credenciales y configuración local a quien descargue la imagen. |
 
 ### Comparación de las bases de Python
